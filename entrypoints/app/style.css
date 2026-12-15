@@ -13,7 +13,7 @@ body { margin: 0; min-width: 360px; min-height: 100vh; }
 button, textarea, input, select { font: inherit; }
 button { cursor: pointer; }
 
-.app-shell { min-height: 100vh; display: flex; flex-direction: column; background: #f4f6f9; color: #1f2329; }
+.app-shell { height: 100vh; display: flex; flex-direction: column; background: #f4f6f9; color: #1f2329; overflow: hidden; }
 
 .app-header { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #fff; border-bottom: 1px solid #e3e6eb; }
 .logo { width: 32px; height: 32px; border-radius: 8px; background: #e8f1ff; color: #2f6feb; display: grid; place-items: center; }
@@ -26,8 +26,9 @@ button { cursor: pointer; }
 .tab:hover { color: #2f6feb; }
 .tab.active { color: #2f6feb; border-bottom-color: #2f6feb; font-weight: 600; }
 
-.workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 520px; }
+.workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 18px; overflow: hidden; }
+.split { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.split > .panel { height: 100%; min-height: 0; min-width: 0; }
 .diff-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
 .diff-wrap > .panel, .diff-wrap > .split { flex: 1 1 0; min-height: 0; }
 .split.vertical { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
@@ -38,7 +39,10 @@ button { cursor: pointer; }
 .panel-title { font-size: 12px; font-weight: 600; color: #303741; white-space: nowrap; }
 .panel-badge { font-size: 10px; color: #6b7280; background: #eef1f5; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
 .panel-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.panel-body { flex: 1; min-height: 0; overflow: auto; }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: auto; }
+.panel-body::-webkit-scrollbar { width: 8px; height: 8px; }
+.panel-body::-webkit-scrollbar-thumb { background: #cbd1d9; border-radius: 8px; }
+.panel-body::-webkit-scrollbar-track { background: transparent; }
 .panel-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 38px; padding: 6px 12px; background: #fafbfc; border-top: 1px solid #e6e9ee; font-size: 10px; color: #6b7280; }
 .spacer { flex: 1; }
 
@@ -50,6 +54,10 @@ button { cursor: pointer; }
 .field { background: #fff; border: 1px solid #d8dde4; border-radius: 6px; padding: 6px 9px; color: #1f2329; font-size: 11px; outline: none; }
 .field:focus { border-color: #2f6feb; box-shadow: 0 0 0 2px rgba(47, 111, 235, .12); }
 .path-field { width: 150px; }
+.filter-tool { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; background: #fff; border: 1px solid #d8dde4; border-radius: 6px; color: #414852; font-size: 11px; }
+.filter-tool input { border: 0; outline: none; padding: 0; width: 90px; font: inherit; background: transparent; }
+.query-count { font-size: 10px; color: #6b7280; white-space: nowrap; }
+.query-preview { font-size: 10px; color: #8a9099; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
 
 .pad { padding: 12px; }
 .placeholder { padding: 20px; font-size: 12px; color: #8a9099; }
@@ -68,6 +76,8 @@ button { cursor: pointer; }
 .tree-node { margin-left: 12px; border-left: 1px solid #e6e9ee; padding-left: 9px; }
 .tree-line { display: flex; align-items: center; gap: 5px; min-height: 23px; font-size: 12px; }
 .tree-line button { border: 0; background: none; color: #6b7280; padding: 0; }
+.tree-toggle { font-size: 15px; line-height: 1; width: 15px; text-align: center; cursor: pointer; }
+.tree-toggle:hover { color: #2f6feb; }
 .tree-key { color: #2f6feb; cursor: pointer; }
 .tree-key:hover { text-decoration: underline; }
 .tree-count { color: #8a9099; }
@@ -85,6 +95,9 @@ button { cursor: pointer; }
 .tv-key { color: #2f6feb; cursor: pointer; }
 .tv-key:hover { text-decoration: underline; }
 .tv-punct { color: #8a9099; }
+.tv-toggle { border: 0; background: none; color: #6b7280; padding: 0 3px; cursor: pointer; font-size: 15px; line-height: 1; min-width: 15px; text-align: center; }
+.tv-toggle:hover { color: #2f6feb; }
+.tv-muted { color: #8a9099; font-size: 11px; margin-left: 4px; }
 .tv-bracket { color: #6b7280; }
 .tv-string { color: #b4462f; }
 .tv-number { color: #2e9e6b; }
